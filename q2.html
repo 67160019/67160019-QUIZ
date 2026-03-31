@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "main aside"
+        "footer footer";
+      grid-template-columns: 3fr 1fr;
+    }
+    header { grid-area: header; background: #333; color: white; padding: 10px; }
+    nav a { color: white; margin-right: 10px; text-decoration: none; }
+    main { grid-area: main; padding: 20px; }
+    aside { grid-area: aside; background: #f4f4f4; padding: 20px; }
+    footer { grid-area: footer; background: #333; color: white; text-align: center; padding: 10px; }
+    article { margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>MyBlog</h1> <!-- Logo -->
+    <nav>
+      <a href="#">หน้าแรก</a>
+      <a href="#">ข่าว</a>
+      <a href="#">บทความ</a>
+      <a href="#">ติดต่อ</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <article>
+      <header>
+        <h2>หัวข้อข่าวที่ 1</h2>
+        <p>วันที่: 31 มีนาคม 2026</p>
+      </header>
+      <section>
+        <p>เนื้อหาของบทความข่าวข้อที่ 1...</p>
+      </section>
+    </article>
+
+    <article>
+      <header>
+        <h2>หัวข้อข่าวที่ 2</h2>
+        <p>วันที่: 30 มีนาคม 2026</p>
+      </header>
+      <section>
+        <p>เนื้อหาของบทความข่าวข้อที่ 2...</p>
+      </section>
+    </article>
+
+    <article>
+      <header>
+        <h2>หัวข้อข่าวที่ 3</h2>
+        <p>วันที่: 29 มีนาคม 2026</p>
+      </header>
+      <section>
+        <p>เนื้อหาของบทความข่าวข้อที่ 3...</p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Sidebar -->
+  <aside>
+    <h3>หมวดหมู่</h3>
+    <ul>
+      <li><a href="#">เทคโนโลยี</a></li>
+      <li><a href="#">กีฬา</a></li>
+      <li><a href="#">บันเทิง</a></li>
+      <li><a href="#">การศึกษา</a></li>
+    </ul>
+  </aside>
+
+  <!-- Footer -->
+  <footer>
+    <p>ติดตามเรา:</p>
+    <a href="#" style="color:white;">Facebook</a> |
+    <a href="#" style="color:white;">Twitter</a> |
+    <a href="#" style="color:white;">Instagram</a>
+    <p>&copy; 2026 MyBlog</p>
+  </footer>
+
+</body>
+</html>

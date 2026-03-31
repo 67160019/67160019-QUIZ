@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>3 Responsive Views</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #eee;
+}
+
+/* layout รวม */
+.wrapper {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* กรอบแต่ละขนาด */
+.frame {
+  border: 3px solid #000;
+  background: white;
+}
+
+/* ขนาดหน้าจอจำลอง */
+.mobile { width: 320px; }
+.tablet { width: 768px; }
+.desktop { width: 1024px; }
+
+/* ===== common style ===== */
+header {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+nav {
+  background: #ddd;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  display: block;
+  margin: 5px 0;
+  color: black;
+  text-decoration: none;
+}
+
+.container {
+  padding: 10px;
+}
+
+.card {
+  background: #ccc;
+  padding: 15px;
+  margin-bottom: 10px;
+}
+
+/* ===== Tablet layout ===== */
+.tablet .layout,
+.desktop .layout {
+  display: flex;
+  gap: 10px;
+}
+
+.tablet .main,
+.desktop .main {
+  flex: 2;
+}
+
+.tablet .sidebar,
+.desktop .sidebar {
+  flex: 1;
+}
+
+/* ===== Tablet menu ===== */
+.tablet nav a,
+.desktop nav a {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+/* Desktop center */
+.desktop {
+  margin: auto;
+}
+</style>
+
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- MOBILE -->
+  <div class="frame mobile">
+    <header>เว็บไซต์ตัวอย่าง</header>
+    <nav>
+      <a>หน้าแรก</a>
+      <a>บทความ</a>
+      <a>บริการ</a>
+      <a>ติดต่อ</a>
+    </nav>
+
+    <div class="container layout">
+      <div class="main">
+        <div class="card">
+          <h3>บทความเทคโนโลยี</h3>
+          <p>Mobile First แสดงผลแบบเรียงลง</p>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card">
+          <h4>หมวดหมู่</h4>
+          <ul>
+            <li>เทคโนโลยี</li>
+            <li>AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLET -->
+  <div class="frame tablet">
+    <header>เว็บไซต์ตัวอย่าง</header>
+    <nav>
+      <a>หน้าแรก</a>
+      <a>บทความ</a>
+      <a>บริการ</a>
+      <a>ติดต่อ</a>
+    </nav>
+
+    <div class="container layout">
+      <div class="main">
+        <div class="card">
+          <h3>บทความเทคโนโลยี</h3>
+          <p>เริ่มเป็น 2 คอลัมน์</p>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card">
+          <h4>หมวดหมู่</h4>
+          <ul>
+            <li>เทคโนโลยี</li>
+            <li>AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP -->
+  <div class="frame desktop">
+    <header>เว็บไซต์ตัวอย่าง</header>
+    <nav>
+      <a>หน้าแรก</a>
+      <a>บทความ</a>
+      <a>บริการ</a>
+      <a>ติดต่อ</a>
+    </nav>
+
+    <div class="container layout">
+      <div class="main">
+        <div class="card">
+          <h3>บทความเทคโนโลยี</h3>
+          <p>หน้ากว้าง + จัด layout สวยขึ้น</p>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="card">
+          <h4>หมวดหมู่</h4>
+          <ul>
+            <li>เทคโนโลยี</li>
+            <li>AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Form Validation</title>
+
+<style>
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+
+input {
+  display: block;
+  margin-bottom: 10px;
+  padding: 8px;
+  width: 250px;
+}
+
+button {
+  padding: 10px;
+}
+
+#message {
+  margin-top: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h2>ฟอร์มสมัครสมาชิก</h2>
+
+<!-- ฟอร์มรับข้อมูล -->
+<form id="myForm">
+  
+  <!-- input สำหรับชื่อ -->
+  <label>ชื่อ:</label>
+  <input type="text" id="name">
+
+  <!-- input สำหรับอีเมล -->
+  <label>อีเมล:</label>
+  <input type="text" id="email">
+
+  <!-- ปุ่ม submit -->
+  <button type="submit">ส่งข้อมูล</button>
+</form>
+
+<!-- แสดงข้อความ error หรือ success -->
+<div id="message"></div>
+
+<script>
+// ดึง element form มาใช้งาน
+const form = document.getElementById("myForm");
+
+// ดึง element สำหรับแสดงข้อความ
+const message = document.getElementById("message");
+
+// เมื่อมีการ submit form
+form.addEventListener("submit", function(event) {
+
+  // ป้องกันไม่ให้หน้า reload
+  event.preventDefault();
+
+  // ดึงค่าจาก input
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  // สร้าง regex สำหรับตรวจสอบ email format
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+  // ตรวจสอบชื่อว่าว่างหรือไม่
+  if (name === "") {
+    message.style.color = "red";
+    message.textContent = "กรุณากรอกชื่อ";
+    return; // หยุดการทำงาน
+  }
+
+  // ตรวจสอบ email ว่าว่างหรือไม่
+  if (email === "") {
+    message.style.color = "red";
+    message.textContent = "กรุณากรอกอีเมล";
+    return;
+  }
+
+  // ตรวจสอบ format email
+  if (!emailPattern.test(email)) {
+    message.style.color = "red";
+    message.textContent = "รูปแบบอีเมลไม่ถูกต้อง";
+    return;
+  }
+
+  // ถ้าผ่านทุกเงื่อนไข
+  message.style.color = "green";
+  message.textContent = "ส่งข้อมูลสำเร็จ ✅";
+});
+</script>
+
+</body>
+</html>
